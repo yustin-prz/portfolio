@@ -1,53 +1,43 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+/*
+  Navy + warm amber. The navy lets the green and white in the photo stand out;
+  amber is used sparingly (links, small accents), never as decoration.
+*/
 :root {
-  --bg: #0a0a0a;
-  --bg-card: #0e0e0e;
-  --bg-elevated: #141414;
-  --border: #1f1f1f;
-  --border-hover: #2a2a2a;
-  --accent: #60a5fa;
-  --accent-dim: #0d1a2e;
-  --accent-border: #1e3a5f;
-  --text-primary: #f0f0f0;
-  --text-secondary: #888;
-  --text-muted: #444;
-  --font-display: 'Syne', sans-serif;
-  --font-mono: 'Space Mono', monospace;
+  --bg: #0c1322;
+  --bg-raised: #111a2c;
+  --rule: #1f2a40;
+  --rule-strong: #2c3a56;
+  --accent: #e9b066;
+  --accent-hover: #f3c88d;
+  --accent-ink: #1b1204;
+  --text: #e9edf3;
+  --text-2: #a9b3c4;
+  --text-3: #74809a;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 
 body {
   background: var(--bg);
-  color: var(--text-primary);
-  font-family: var(--font-display);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
 
-::selection { background: var(--accent); color: #03101f; }
-
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 2px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
 
 a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+ul, ol { list-style: none; }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.3; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-.fade-up { animation: fadeUp 0.6s ease forwards; }
-.fade-in { animation: fadeIn 0.8s ease forwards; }
