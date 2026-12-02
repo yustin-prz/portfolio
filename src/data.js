@@ -138,10 +138,15 @@ export const data = {
       type: 'Full Stack',
       category: 'Backend',
       name: 'SnackFlow',
-      highlight: 'Dockerized 3-tier app',
-      desc: 'Full stack food ordering application. Frontend, backend and database layers with Docker containerization.',
-      tech: ['JavaScript', 'Node.js', 'Docker', 'PostgreSQL'],
+      highlight: '8/8 user stories · 2FA · offline failover',
+      desc: 'Point-of-sale system for a snack seller at mass events. Node.js/Express API, PostgreSQL with cloud-to-local failover, JWT + 2FA, reports with Excel export, all running on Docker Compose. Team project, led by me.',
+      tech: ['Node.js', 'Express', 'PostgreSQL', 'Docker', 'Sequelize', 'Jest', 'JavaScript'],
       url: 'https://github.com/yustin-prz/snackflow',
+      caseStudy: {
+        problem: 'La Matamonchis, a snack seller at mass events, needed a point-of-sale system that keeps selling when the venue internet drops, with secure staff access, Costa Rican tax and cash rules, promotions and sales reports. Built as a 3-person university project (Software Quality, UTN), where I was team lead and developer.',
+        approach: 'Node.js + Express REST API with Sequelize on PostgreSQL and a vanilla JavaScript frontend served by nginx; the three tiers run with Docker Compose, with health checks so the API only starts once Postgres is ready. The API connects to cloud Neon Postgres and fails over to a local Postgres; sales made offline are flagged and synced to Neon when the connection returns. Security: JWT plus mandatory TOTP 2FA (Google Authenticator), admin vs cashier roles, rate limiting per IP and user, Helmet and a 10-minute inactivity timeout. Sales rules cover 13% IVA, ₡5 cash denominations, a manual discount capped at 10% and an automatic 2x1 promotion that cannot be combined with it. Tested with Jest + Supertest; API documented with Swagger (OpenAPI 3.0).',
+        results: 'All 8 user stories delivered: 2FA login, new sale, cart, checkout, manual discount, 2x1 promotion, reports and user management. Admins get reports by transaction, product and cashier with Chart.js charts and Excel export, and customers can receive an e-invoice by email as a PDF plus a demo XML in the format of Costa Rica\'s Hacienda electronic receipt. The whole stack starts with a single docker compose up.',
+      },
     },
     {
       emoji: '🤖',
