@@ -1,12 +1,13 @@
 export const data = {
   name: 'Yustin Eduardo Pérez Castro',
-  title: 'Data Analyst & Data Engineer in Training',
-  subtitle: 'Building end-to-end data solutions · Python · SQL · Power BI · dbt · Kafka',
+  title: 'Data & Automation Engineer',
+  subtitle: 'Data pipelines, automation & dashboards · Python · SQL · Power BI · Airflow · dbt',
   // Rotating phrases for the hero typewriter effect
   heroRoles: [
-    'GBS Web Scraping & Data Engineering Intern @ Equifax',
+    'Ex-Equifax & DHL Express Intern',
     'ETL · dbt · Kafka · Airflow',
-    '100k+ Records Per Dataset',
+    '100k+ Daily Records · -75% Runtime',
+    'Available Immediately',
   ],
   // Real snippet rendered in the hero terminal card.
   // Each line is an array of tokens {c: cssClass, t: text} for CSS-only highlighting.
@@ -30,7 +31,7 @@ export const data = {
       [{ c: '', t: '             ' }, { c: 'op', t: '>>' }, { c: '', t: ' validate' }],
     ],
   },
-  bio: 'Software Engineering student who turns raw data into production pipelines and decisions. Currently a Web Scraping & Data Engineering Intern at Equifax\'s Global Business Services (GBS). Previously built data solutions over datasets of 100,000+ records for DHL\'s Accounts Receivable team, where I re-engineered a critical pipeline and cut its execution time by 75% — a solution now scaling across 8 South American countries. I ship end-to-end data systems — orchestrated with Airflow, streamed with Kafka, modeled with dbt — backed by 10 open-source projects.',
+  bio: 'Data & Automation Engineer who builds reliable data pipelines, automation and dashboards. I recently completed internships at Equifax (GBS Web Scraping team) and DHL Express (RPA & Innovation Team), where I re-engineered a data pipeline processing 100,000+ daily records and cut its execution time by 75% — a solution scaled across 8 South American countries. I ship end-to-end data systems — orchestrated with Airflow, streamed with Kafka, modeled with dbt — and I\'m graduating in Software Engineering in December 2026.',
   email: 'perezcastroyus23@gmail.com',
   linkedin: 'https://linkedin.com/in/yustin-prz',
   github: 'https://github.com/yustin-prz',
@@ -39,15 +40,15 @@ export const data = {
   location: 'Alajuela, Costa Rica',
   // About cards (kept here so no content is hardcoded in components)
   about: [
-    { icon: '🏢', title: 'Current role', text: 'Web Scraping & Data Engineering Intern at Equifax Global Business Services (GBS). Previously Data Engineering Intern on the RPA & Innovation team at DHL Shared Service Center Americas, Heredia.' },
-    { icon: '🎓', title: 'Education', text: "Bachelor's Degree in Software Engineering at Universidad Técnica Nacional (2025 – Present). Associate's Degree in Information Technologies, 2025." },
-    { icon: '📍', title: 'Location', text: 'Alajuela, Costa Rica. Open to remote roles worldwide and hybrid positions in the Greater Metropolitan Area.' },
+    { icon: '🏢', title: 'Experience', text: 'Web Scraping & Data Engineering Intern at Equifax Global Business Services (GBS), Jul – Nov 2026. Previously SSC Data Management Intern on the RPA & Innovation Team at DHL Shared Service Center Americas, Heredia. Available immediately.' },
+    { icon: '🎓', title: 'Education', text: "Bachelor's Degree in Software Engineering at Universidad Técnica Nacional (expected Dec 2026). Associate's Degree in Information Technologies, 2025." },
+    { icon: '📍', title: 'Location', text: 'Alajuela, Costa Rica. Open to remote roles and on-site/hybrid positions in Alajuela, Heredia and San José.' },
     { icon: '🗣️', title: 'Languages', text: 'Spanish (native) · English C1 Advanced (EF SET Certified). All documentation and portfolio content in English.' },
   ],
   // value/suffix split so the hero stats can animate with a count-up effect
   stats: [
     { value: 10, suffix: '', label: 'Projects published' },
-    { value: 100, suffix: 'k+', label: 'Records per dataset' },
+    { value: 100, suffix: 'k+', label: 'Daily records processed' },
     { value: 7, suffix: '', label: 'Certifications' },
   ],
   // Impact section — animated metric cards (between About and Experience)
@@ -64,14 +65,14 @@ export const data = {
       icon: '🌎',
       value: 8,
       suffix: '',
-      label: 'Countries scaling',
-      sub: 'AR pipeline rolling out across South America',
+      label: 'Countries scaled',
+      sub: 'AR pipeline rolled out across South America',
     },
     {
       icon: '🗄️',
       value: 100,
       suffix: 'k+',
-      label: 'Records per dataset',
+      label: 'Daily records processed',
       sub: 'For the Accounts Receivable team',
     },
     {
@@ -87,30 +88,32 @@ export const data = {
       company: 'Equifax Costa Rica',
       role: 'Web Scraping & Data Engineering Intern',
       location: 'San José, Costa Rica',
-      date: 'Jul 2026 – Present',
-      active: true,
-      tech: ['Python', 'Docker', 'Kubernetes', 'AWS', 'Jenkins', 'Playwright', 'CI/CD'],
+      date: 'Jul 2026 – Nov 2026',
+      active: false,
+      tech: ['Python', 'Docker', 'Kubernetes', 'AWS', 'Jenkins', 'Playwright', 'CI/CD', 'Jira', 'GitHub Copilot', 'Gemini'],
       bullets: [
-        'Run CI/CD pipelines (Jenkins, GitHub) across a Docker/Kubernetes/AWS stack that keep Equifax\'s Web Scraping data-collection services deploying reliably to production.',
-        'Keep mission-critical data-extraction pipelines resilient against constantly shifting external sources — resolving site-structure changes, credential rotations and dependency drift before they break downstream reporting.',
-        'Raised code-repository standards for the Web Scraping team, tightening version control practices and speeding up knowledge transfer across the team.',
-        'Protect the integrity of data feeding Equifax\'s global credit-information products — trusted by financial institutions worldwide — through systematic cleaning, normalization and validation.',
+        'Supported deployments of Equifax\'s Web Scraping services through CI/CD pipelines (Jenkins, GitHub) on a Docker/Kubernetes/AWS stack.',
+        'Maintained production data-extraction scripts against upstream changes — site-structure updates, credential rotations and dependency upgrades — before they broke downstream reporting.',
+        'Organized and documented code repositories for the Web Scraping team, improving version control practices and knowledge transfer.',
+        'Supported data quality on extracted data feeding Equifax\'s credit-information products through cleaning, normalization and validation against existing database records.',
+        'Used AI coding assistants (GitHub Copilot, Gemini) to fix and maintain scrapers, validating every change with tests; tracked and delivered work in Jira.',
       ],
     },
     {
       company: 'DHL Express',
-      role: 'SSC Data Engineering Intern · RPA & Innovation Team',
+      role: 'SSC Data Management Intern · RPA & Innovation Team',
       location: 'Belén, Heredia, Costa Rica',
       date: 'Oct 2025 – Jul 2026',
       active: false,
       tech: ['Python', 'SQL', 'Power Query', 'Power BI', 'Selenium', 'Power Apps', 'Excel VBA'],
       bullets: [
         'Developed analytical solutions for the Accounts Receivable team over datasets of 100,000+ records, automating reconciliation, collections tracking and financial reporting workflows.',
-        'Re-engineered a critical data pipeline handling 100,000+ records, reducing execution time by 75% through automation and improved transformation logic.',
+        'Re-engineered a critical data pipeline processing 100,000+ daily records, reducing execution time by 75% (from 20 to 5 minutes) through automation and improved transformation logic.',
+        'Presented a solution proposal to DHL Argentina stakeholders, then met with them regularly to gather requirements and demonstrate progress.',
         'Scaled the solution — originally built for Central America and the Caribbean — across 8 South American countries: Argentina, Chile, Colombia, Peru, Brazil, Bolivia, Uruguay and Paraguay.',
         'Built interactive Power BI dashboards tracking operational and financial KPIs in real time, enabling faster data-driven decisions.',
         'Built data-transformation solutions in Power Query (M) and Python (Pandas) to extract, clean and validate structured data, ensuring data integrity across reporting outputs.',
-        'Automated recurring reports with Excel VBA and Power Apps, and expanded data extraction using Selenium with Python and SQL.',
+        'Automated recurring reports with Excel VBA and Power Apps, and expanded data extraction using Selenium with Python and SQL, using Microsoft Copilot as a coding assistant.',
       ],
     },
     {
@@ -279,7 +282,7 @@ export const data = {
     },
   ],
   // Order of the Projects filter tabs ("All" is prepended in the component)
-  projectFilters: ['Data Engineering', 'ML', 'BI & Analytics', 'Backend', 'In Progress'],
+  projectFilters: ['Data Engineering', 'ML', 'BI & Analytics', 'Backend'],
   skills: [
     { category: 'Data Engineering', items: ['Apache Airflow', 'Apache Kafka', 'dbt', 'Docker', 'ETL/ELT', 'SQLAlchemy'] },
     { category: 'Languages & SQL', items: ['Python (Pandas)', 'SQL (Advanced)', 'JavaScript', 'TypeScript', 'C#'] },
@@ -288,7 +291,8 @@ export const data = {
     { category: 'BI & Visualization', items: ['Power BI (DAX)', 'Data modeling', 'Power Query', 'Plotly', 'Matplotlib'] },
     { category: 'Backend & APIs', items: ['Node.js', 'Express', 'REST APIs', 'Postman'] },
     { category: 'Automation', items: ['Selenium', 'Excel VBA', 'Power Apps', 'Python scripting'] },
-    { category: 'Cloud & DevOps', items: ['AWS', 'Google Cloud Platform (GCP)', 'Kubernetes', 'Jenkins', 'CI/CD', 'Git', 'GitHub'] },
+    { category: 'Cloud & DevOps', items: ['AWS', 'Google Cloud Platform (GCP)', 'Kubernetes', 'Jenkins', 'CI/CD', 'Git', 'GitHub', 'Jira'] },
+    { category: 'AI-Assisted Development', items: ['GitHub Copilot', 'Microsoft Copilot', 'Gemini', 'Claude Code', 'Test-validated AI output'] },
   ],
   // 7 verified certs, all with credential links
   certifications: [
@@ -302,14 +306,14 @@ export const data = {
   ],
   // Data behind the "Recruiter view" floating summary panel
   recruiterSummary: {
-    role: 'Data Engineer (in training) · Data Analyst',
-    availability: 'Open to internships & junior data roles — Costa Rica or remote',
-    topAchievement: 'Cut a production AR pipeline\'s execution time by 75% at DHL — a solution now scaling across 8 South American countries.',
+    role: 'Data & Automation Engineer · Data Analyst',
+    availability: 'Available immediately — data analyst, data engineering, BI & automation roles in Costa Rica or remote',
+    topAchievement: 'Cut a production AR pipeline\'s execution time by 75% at DHL — a solution scaled across 8 South American countries.',
     topSkills: ['Python', 'SQL', 'dbt', 'Airflow', 'Kafka', 'Power BI'],
     metrics: [
       { value: '-75%', label: 'Pipeline runtime' },
-      { value: '8', label: 'Countries scaling' },
-      { value: '100k+', label: 'Records / dataset' },
+      { value: '8', label: 'Countries scaled' },
+      { value: '100k+', label: 'Daily records' },
       { value: '11/11', label: 'dbt tests passing' },
     ],
   },

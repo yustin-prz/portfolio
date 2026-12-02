@@ -181,7 +181,7 @@ export default function App() {
         <div className="hero-content">
           <div className="hero-badge">
             <span className="hero-dot" />
-            Open to opportunities · Costa Rica
+            Available immediately · Costa Rica &amp; remote
           </div>
           <h1 className="hero-name">
             {data.name.split(' ').slice(0, 2).join(' ')}<br />
@@ -389,7 +389,7 @@ export default function App() {
       {/* CONTACT */}
       <div id="contact">
         <Section num="07" label="Contact">
-          <p className="contact-intro">Open to data engineering and analyst roles in Costa Rica and remote worldwide. Let's connect.</p>
+          <p className="contact-intro">Available immediately for data analyst, data engineering, BI and automation roles in Costa Rica or remote. Let's connect.</p>
           <div className="contact-grid">
             <a href={`mailto:${data.email}`} className="contact-card">
               <div className="contact-icon">✉️</div>
