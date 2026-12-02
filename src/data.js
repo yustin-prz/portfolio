@@ -47,7 +47,7 @@ export const data = {
   ],
   // value/suffix split so the hero stats can animate with a count-up effect
   stats: [
-    { value: 11, suffix: '', label: 'Projects published' },
+    { value: 12, suffix: '', label: 'Projects published' },
     { value: 100, suffix: 'k+', label: 'Daily records processed' },
     { value: 7, suffix: '', label: 'Certifications' },
   ],
@@ -133,6 +133,21 @@ export const data = {
   // category drives the Projects filters; type stays as the display label.
   // highlight = key measurable outcome shown prominently (recruiters scan for metrics).
   projects: [
+    {
+      emoji: '💳',
+      type: 'AI · Finance Ops',
+      category: 'AI',
+      name: 'AR Cash Match',
+      highlight: '60/60 payments correct · 0 wrong postings · $0.79 full run',
+      desc: 'AI cash application for Accounts Receivable: Claude matches incoming bank payments to open invoices, handling typos, bank fees, discounts, deductions and credit notes, and deterministic posting rules decide what gets posted. An ERP-style rule baseline automated 20/48 matchable payments; Claude automated 48/48.',
+      tech: ['Python', 'Claude API', 'Pydantic', 'pytest', 'GitHub Actions'],
+      url: 'https://github.com/yustin-prz/ar-cash-match',
+      caseStudy: {
+        problem: 'Cash application is daily work in every shared-services center: payments arrive with truncated payer names, mistyped invoice numbers, bank fees, early-payment discounts, partial payments and deductions. ERP auto-match rules only handle the clean ones, and the rest goes to a person. After working on a pipeline for an Accounts Receivable team at DHL, I wanted to automate that exception queue without letting a model post anything unchecked.',
+        approach: 'Claude reads the bank line and the remittance and returns a structured proposal: allocations, credit notes, adjustments, unapplied cash, or "send to review". It never touches the ledger. Deterministic posting rules check the proposal: the accounting identity must balance to the cent, invoices must be open and not over-applied, discounts only within the customer\'s terms, bank fees up to USD 50, and deductions only with evidence quoted verbatim from the remittance, so the model cannot invent a reason for a short payment. Rejected proposals are retried with the exact rule violations. The full ledger sits behind a prompt-cache breakpoint, so each payment after the first reads it from cache.',
+        results: 'Benchmark of 60 payments in 15 scenario types against a synthetic ledger (155 invoices, 12 fictional companies), graded against ground truth. 12 payments are traps that must go to a human: duplicate amounts with no reference, a discount taken weeks late, and payments for invoices already paid. Claude (Opus, medium effort) got 60/60 on the first attempt: 48/48 matchable payments posted correctly and all 12 traps routed to review, with 0 wrong postings, for $0.79 in total (about $0.013 and 4 seconds per payment). The ERP-style rule baseline also made no wrong postings but automated only 20/48, leaving typos, unknown payer names, partial payments, deductions, credit notes and group payments for a person. 40 offline tests and CI on GitHub Actions.',
+      },
+    },
     {
       emoji: '🛠️',
       type: 'AI · Data Reliability',
