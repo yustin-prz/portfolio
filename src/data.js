@@ -92,8 +92,8 @@ export const data = {
       active: false,
       tech: ['Python', 'Docker', 'Kubernetes', 'AWS', 'Jenkins', 'Playwright', 'CI/CD', 'Jira', 'GitHub Copilot', 'Gemini'],
       bullets: [
-        'Supported deployments of Equifax\'s Web Scraping services through CI/CD pipelines (Jenkins, GitHub) on a Docker/Kubernetes/AWS stack.',
-        'Maintained production data-extraction scripts against upstream changes — site-structure updates, credential rotations and dependency upgrades — before they broke downstream reporting.',
+        'Maintained and fixed 10–12 production Python web scrapers per month, resolving 3–4 failures per week from site-structure changes, credential rotations and dependency upgrades.',
+        'Helped reduce the team\'s delinquency metric (overdue extraction issues) by shipping fixes through code review and CI/CD pipelines (Jenkins, GitHub) on a Docker/Kubernetes/AWS stack.',
         'Organized and documented code repositories for the Web Scraping team, improving version control practices and knowledge transfer.',
         'Supported data quality on extracted data feeding Equifax\'s credit-information products through cleaning, normalization and validation against existing database records.',
         'Used AI coding assistants (GitHub Copilot, Gemini) to fix and maintain scrapers, validating every change with tests; tracked and delivered work in Jira.',
