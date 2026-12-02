@@ -47,7 +47,7 @@ export const data = {
   ],
   // value/suffix split so the hero stats can animate with a count-up effect
   stats: [
-    { value: 10, suffix: '', label: 'Projects published' },
+    { value: 11, suffix: '', label: 'Projects published' },
     { value: 100, suffix: 'k+', label: 'Daily records processed' },
     { value: 7, suffix: '', label: 'Certifications' },
   ],
@@ -133,6 +133,21 @@ export const data = {
   // category drives the Projects filters; type stays as the display label.
   // highlight = key measurable outcome shown prominently (recruiters scan for metrics).
   projects: [
+    {
+      emoji: '🛠️',
+      type: 'AI · Data Reliability',
+      category: 'AI',
+      name: 'Scraper Autofix',
+      highlight: '12/12 breakages repaired · 0 silent errors · $0.28 full run',
+      desc: 'Self-healing web scrapers: a data contract detects when a site change breaks a scraper, Claude proposes new CSS selectors, and a repair is only accepted if its output passes the contract. Claude fixed 12/12 benchmark breakages on the first attempt; a rule-based baseline fixed 10/12.',
+      tech: ['Python', 'Claude API', 'BeautifulSoup', 'Pydantic', 'pytest', 'GitHub Actions'],
+      url: 'https://github.com/yustin-prz/scraper-autofix',
+      caseStudy: {
+        problem: 'At Equifax I maintained 10–12 production scrapers a month, and most failures had the same cause: the site changed and the selectors silently returned nothing, or the wrong thing. Asking an LLM for a new selector is easy; knowing whether the fix is actually correct, and safe to accept without a human, is the hard part.',
+        approach: 'Scrapers are declarative YAML specs (CSS selectors + transforms), so the model never generates code. A data contract defines correct output: types, ranges, patterns, uniqueness, booleans that must vary, and anchor records from the last good run, which catch decoys such as a struck-through old price that passes every type check. On failure, Claude gets the broken spec, the contract violations, one item from the last good page and the cleaned new page, and returns a new spec through schema-constrained structured output. The loop re-runs it, feeds back the exact rule violations, and retries up to 3 times. The stable part of the prompt is cached so retries are cheap.',
+        results: 'A benchmark of 12 realistic breakages (renamed classes, CSS-module hashes, ad cards injected in the list, cards rebuilt as a table, full redesign) graded against ground truth, plus a "next deploy" test that checks whether a repair survives regenerated build hashes. Claude (Opus, medium effort) repaired 12/12 on the first attempt with zero silent errors, and all 12 repairs survived the next deploy; the full run cost $0.28, about 4 seconds and $0.02 per repair. The rule-based baseline repaired 10/12 and only 8/12 survived the next deploy: it failed where the page has to be understood (a disabled button meaning sold out, sponsored cards sharing the product class) and latched onto build hashes, where Claude chose stable hooks like data-testid attributes. 28 offline tests and CI on GitHub Actions.',
+      },
+    },
     {
       emoji: '🍽️',
       type: 'Full Stack',
@@ -287,7 +302,7 @@ export const data = {
     },
   ],
   // Order of the Projects filter tabs ("All" is prepended in the component)
-  projectFilters: ['Data Engineering', 'ML', 'BI & Analytics', 'Backend'],
+  projectFilters: ['AI', 'Data Engineering', 'ML', 'BI & Analytics', 'Backend'],
   skills: [
     { category: 'Data Engineering', items: ['Apache Airflow', 'Apache Kafka', 'dbt', 'Docker', 'ETL/ELT', 'SQLAlchemy'] },
     { category: 'Languages & SQL', items: ['Python (Pandas)', 'SQL (Advanced)', 'JavaScript', 'TypeScript', 'C#'] },
