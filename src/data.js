@@ -6,7 +6,7 @@ export const data = {
   heroRoles: [
     'Ex-Equifax & DHL Express Intern',
     'ETL · dbt · Kafka · Airflow',
-    '100k+ Daily Records · -75% Runtime',
+    '3 Claude API Projects · ~75% Faster AR Process',
     'Available Immediately',
   ],
   // Real snippet rendered in the hero terminal card.
@@ -31,7 +31,7 @@ export const data = {
       [{ c: '', t: '             ' }, { c: 'op', t: '>>' }, { c: '', t: ' validate' }],
     ],
   },
-  bio: 'Data & Automation Engineer who builds reliable data pipelines, automation and dashboards. Most recently I was on Equifax\'s GBS Web Scraping team, maintaining 10–12 production Python scrapers per month. Before that, on DHL Express\'s RPA & Innovation Team, I re-engineered a data pipeline processing 100,000+ daily records and cut its execution time by 75% — a solution scaled across 8 South American countries. I ship end-to-end data systems — orchestrated with Airflow, streamed with Kafka, modeled with dbt — and I\'m graduating in Software Engineering in December 2026.',
+  bio: 'Data & Automation Engineer who builds reliable data pipelines, automation and dashboards. Most recently I was on Equifax\'s GBS Web Scraping team, maintaining 10–12 production Python scrapers per month. Before that, on DHL Express\'s RPA & Innovation Team, I rebuilt a manual Accounts Receivable process (old Excel macros and copy-paste) into an automated SAP-to-report flow in VBA and Python, cutting its processing time by roughly 75% across AR teams in 8 countries. I ship end-to-end data systems — orchestrated with Airflow, streamed with Kafka, modeled with dbt — and I\'m graduating in Software Engineering in December 2026.',
   email: 'perezcastroyus23@gmail.com',
   linkedin: 'https://linkedin.com/in/yustin-prz',
   github: 'https://github.com/yustin-prz',
@@ -40,15 +40,15 @@ export const data = {
   location: 'Alajuela, Costa Rica',
   // About cards (kept here so no content is hardcoded in components)
   about: [
-    { icon: '🏢', title: 'Experience', text: 'Web Scraping & Data Engineering Intern at Equifax Global Business Services (GBS), Jul – Nov 2026. Previously SSC Data Management Intern on the RPA & Innovation Team at DHL Shared Service Center Americas, Heredia. Available immediately.' },
+    { icon: '🏢', title: 'Experience', text: 'Web Scraping Intern at Equifax Global Business Services (GBS), Jul – Nov 2026. Previously SSC Data Management Intern on the RPA & Innovation Team at DHL Shared Service Center Americas, Heredia. Available immediately.' },
     { icon: '🎓', title: 'Education', text: "Bachelor's Degree in Software Engineering at Universidad Técnica Nacional (expected Dec 2026). Associate's Degree in Information Technologies, 2025." },
     { icon: '📍', title: 'Location', text: 'Alajuela, Costa Rica. Open to remote roles and on-site/hybrid positions in Alajuela, Heredia and San José.' },
     { icon: '🗣️', title: 'Languages', text: 'Spanish (native) · English C1 Advanced (EF SET Certified). All documentation and portfolio content in English.' },
   ],
   // value/suffix split so the hero stats can animate with a count-up effect
   stats: [
-    { value: 12, suffix: '', label: 'Projects published' },
-    { value: 100, suffix: 'k+', label: 'Daily records processed' },
+    { value: 13, suffix: '', label: 'Projects published' },
+    { value: 3, suffix: '', label: 'AI projects on the Claude API' },
     { value: 7, suffix: '', label: 'Certifications' },
   ],
   // Impact section — animated metric cards (between About and Experience)
@@ -58,22 +58,22 @@ export const data = {
       prefix: '-',
       value: 75,
       suffix: '%',
-      label: 'Pipeline execution time',
-      sub: 'Re-engineered the AR pipeline at DHL',
+      label: 'AR process time (approx.)',
+      sub: 'Rebuilt a manual Accounts Receivable process at DHL',
     },
     {
       icon: '🌎',
       value: 8,
       suffix: '',
       label: 'Countries scaled',
-      sub: 'DHL AR pipeline rolled out across South America',
+      sub: 'DHL AR automation used by AR teams in 8 countries',
     },
     {
-      icon: '🗄️',
-      value: 100,
-      suffix: 'k+',
-      label: 'Daily records processed',
-      sub: 'For the Accounts Receivable team at DHL',
+      icon: '🤖',
+      value: 3,
+      suffix: '',
+      label: 'AI projects on the Claude API',
+      sub: 'AR Cash Match, Scraper Autofix, Cloud Cost Advisor',
     },
     {
       icon: '✅',
@@ -85,18 +85,18 @@ export const data = {
   ],
   experience: [
     {
-      company: 'Equifax Costa Rica',
-      role: 'Web Scraping & Data Engineering Intern',
+      company: 'Equifax',
+      role: 'Web Scraping Intern',
       location: 'San José, Costa Rica',
       date: 'Jul 2026 – Nov 2026',
       active: false,
       tech: ['Python', 'Docker', 'Kubernetes', 'AWS', 'Jenkins', 'Playwright', 'CI/CD', 'Jira', 'GitHub Copilot', 'Gemini'],
       bullets: [
-        'Maintained and fixed 10–12 production Python web scrapers per month, resolving 3–4 failures per week from site-structure changes, credential rotations and dependency upgrades.',
-        'Helped reduce the team\'s delinquency metric (overdue extraction issues) by shipping fixes through code review and CI/CD pipelines (Jenkins, GitHub) on a Docker/Kubernetes/AWS stack.',
+        'Fixed broken production Python scrapers (10–12 a month, 3–4 failures a week), mostly high-priority and critical Jira tickets. I reproduced each failure and checked the live site in a browser to tell a changed selector from a captcha, a blocked request or an outage before touching code.',
+        'Shipped every fix through the team flow (in progress, peer code review, final review, production) and reworked anything sent back; helped reduce the team\'s delinquency metric with CI/CD pipelines (Jenkins, GitHub) on a Docker/Kubernetes/AWS stack.',
+        'Solved a hard anti-bot blocking case using header injection, IP rotation and rate-limit handling, and wrote a step-by-step document for a second one so another engineer could continue it.',
         'Organized and documented code repositories for the Web Scraping team, improving version control practices and knowledge transfer.',
-        'Supported data quality on extracted data feeding Equifax\'s credit-information products through cleaning, normalization and validation against existing database records.',
-        'Used AI coding assistants (GitHub Copilot, Gemini) to fix and maintain scrapers, validating every change with tests; tracked and delivered work in Jira.',
+        'Validated every change with tests and against existing database records for data feeding Equifax\'s credit-information products; used GitHub Copilot and Gemini as coding assistants and tracked work in Jira.',
       ],
     },
     {
@@ -107,13 +107,11 @@ export const data = {
       active: false,
       tech: ['Python', 'SQL', 'Power Query', 'Power BI', 'Selenium', 'Power Apps', 'Excel VBA'],
       bullets: [
-        'Developed analytical solutions for the Accounts Receivable team over datasets of 100,000+ records, automating reconciliation, collections tracking and financial reporting workflows.',
-        'Re-engineered a critical data pipeline processing 100,000+ daily records, reducing execution time by 75% (from 20 to 5 minutes) through automation and improved transformation logic.',
-        'Presented a solution proposal to DHL Argentina stakeholders, then met with them regularly to gather requirements and demonstrate progress.',
+        'Rebuilt a manual Accounts Receivable process (Excel copy-paste and old macros that kept failing) into an automated flow: it pulls the reports from SAP as CSV, runs the calculations and builds the pivot tables. Built it in VBA and in Python, and both versions were used in production.',
+        'Cut processing time by roughly 75% (my estimate at the time) and rolled it out for AR teams in 8 countries. Learned VBA and Python from scratch and delivered it in one month; my Data Management supervisor and the AR team were happy with the result.',
+        'Started a second automation for DHL Argentina: gathered requirements, presented the solution and documented the full process design so their engineers could build it after I moved to Equifax.',
         'Scaled the solution — originally built for Central America and the Caribbean — across 8 South American countries: Argentina, Chile, Colombia, Peru, Brazil, Bolivia, Uruguay and Paraguay.',
-        'Built interactive Power BI dashboards tracking operational and financial KPIs in real time, enabling faster data-driven decisions.',
-        'Built data-transformation solutions in Power Query (M) and Python (Pandas) to extract, clean and validate structured data, ensuring data integrity across reporting outputs.',
-        'Automated recurring reports with Excel VBA and Power Apps, and expanded data extraction using Selenium with Python and SQL, using Microsoft Copilot as a coding assistant.',
+        'Built interactive Power BI dashboards tracking operational and financial KPIs, and Power Query (M) and Python (Pandas) transformations to clean and validate structured data across reporting outputs.',
       ],
     },
     {
@@ -133,6 +131,21 @@ export const data = {
   // category drives the Projects filters; type stays as the display label.
   // highlight = key measurable outcome shown prominently (recruiters scan for metrics).
   projects: [
+    {
+      emoji: '☁️',
+      type: 'AI · Cloud FinOps',
+      category: 'AI',
+      name: 'Cloud Cost Advisor',
+      highlight: '75/75 savings found · 0/21 traps touched · $0.41 run',
+      desc: 'FinOps savings plans you can act on: Claude reviews an AWS account (billing data, inventory, utilization, tags) and a price calculator re-checks every dollar. Threshold rules found 72/75 savings but acted on all 21 traps (a DR replica, a nightly batch, data under legal hold); Claude found 75/75 and touched none.',
+      tech: ['Python', 'Claude API', 'DuckDB', 'Pydantic', 'pytest', 'GitHub Actions'],
+      url: 'https://github.com/yustin-prz/cloud-cost-advisor',
+      caseStudy: {
+        problem: 'Cloud cost tools are good at listing low-CPU servers and unattached disks. The hard part is knowing which recommendations are safe: the "idle" server that is a disaster-recovery standby, the "underused" one that runs billing every night. A savings list that would break production does not get acted on, so I wanted to measure both sides: how much is saved, and how much would break.',
+        approach: 'Three synthetic AWS accounts with 90 days of FOCUS-style billing data, loaded with DuckDB into monthly cost per resource, by service and by team. Claude reads the account like a FinOps analyst and returns a structured plan across 7 categories (terminate idle, rightsize, schedule non-prod, unattached volumes, gp2 to gp3, old snapshots, S3 lifecycle), plus what it deliberately kept and why. A validator enforces hard facts (the volume really is unattached, production is never scheduled, the target size is smaller) and a price calculator recomputes every saving; even the CFO-facing executive summary may only quote validated figures.',
+        results: 'Each account hides 25 real opportunities and 7 traps: a DR replica, a nightly batch server, a memory-bound cache, CI runners used in three time zones, a volume mid-migration and snapshots under legal hold. Threshold rules (Trusted Advisor-style) found 72/75 but acted on all 21 traps. Claude (Opus, medium effort) found 75/75 with the right action and size, captured all $7,221.63/month, and touched 0 traps, listing each one with the reason it was kept. The validator caught one invented figure in a first-draft executive summary, and the retry fixed it. Total cost: $0.41 for the three accounts. 18 offline tests and CI on GitHub Actions.',
+      },
+    },
     {
       emoji: '💳',
       type: 'AI · Finance Ops',
@@ -343,12 +356,12 @@ export const data = {
   recruiterSummary: {
     role: 'Data & Automation Engineer · Data Analyst',
     availability: 'Available immediately — data analyst, data engineering, BI & automation roles in Costa Rica or remote',
-    topAchievement: 'Cut a production AR pipeline\'s execution time by 75% at DHL — a solution scaled across 8 South American countries.',
+    topAchievement: 'Rebuilt a manual AR process at DHL into an automated SAP-to-report flow (VBA and Python, both in production), cutting processing time by roughly 75% across 8 countries.',
     topSkills: ['Python', 'SQL', 'dbt', 'Airflow', 'Kafka', 'Power BI'],
     metrics: [
-      { value: '-75%', label: 'Pipeline runtime' },
+      { value: '~75%', label: 'AR process time cut' },
       { value: '8', label: 'Countries scaled' },
-      { value: '100k+', label: 'Daily records' },
+      { value: '3', label: 'Claude API projects' },
       { value: '11/11', label: 'dbt tests passing' },
     ],
   },

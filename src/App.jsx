@@ -116,8 +116,8 @@ export default function App() {
             <h1 className="hero-name">{shortName}</h1>
             <p className="hero-lead">
               I build data pipelines, automation and dashboards. Most recently I kept production
-              Python scrapers running at Equifax; before that, at DHL Express, I cut a critical
-              pipeline's runtime by 75%.
+              Python scrapers running at Equifax; before that, at DHL Express, I rebuilt a manual
+              Accounts Receivable process into an automated one, cutting its time by roughly 75%.
             </p>
             <p className="hero-status">Available now for roles in Costa Rica or remote.</p>
             <div className="hero-links">
