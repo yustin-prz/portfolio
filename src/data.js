@@ -6,7 +6,7 @@ export const data = {
   heroRoles: [
     'Ex-Equifax & DHL Express Intern',
     'ETL · dbt · Kafka · Airflow',
-    '3 Claude API Projects · ~75% Faster AR Process',
+    '4 Claude API Projects · ~75% Faster AR Process',
     'Available Immediately',
   ],
   // Real snippet rendered in the hero terminal card.
@@ -41,14 +41,14 @@ export const data = {
   // About cards (kept here so no content is hardcoded in components)
   about: [
     { icon: '🏢', title: 'Experience', text: 'Web Scraping Intern at Equifax Global Business Services (GBS), Jul – Nov 2026. Previously SSC Data Management Intern on the RPA & Innovation Team at DHL Shared Service Center Americas, Heredia. Available immediately.' },
-    { icon: '🎓', title: 'Education', text: "Bachelor's Degree in Software Engineering at Universidad Técnica Nacional (expected Dec 2026). Associate's Degree in Information Technologies, 2025." },
+    { icon: '🎓', title: 'Education', text: "Bachelor's Degree in Software Engineering at Universidad Técnica Nacional (completed Dec 2026). Associate's Degree in Information Technologies, 2025." },
     { icon: '📍', title: 'Location', text: 'Alajuela, Costa Rica. Open to remote roles and on-site/hybrid positions in Alajuela, Heredia and San José.' },
     { icon: '🗣️', title: 'Languages', text: 'Spanish (native) · English C1 Advanced (EF SET Certified). All documentation and portfolio content in English.' },
   ],
   // value/suffix split so the hero stats can animate with a count-up effect
   stats: [
-    { value: 13, suffix: '', label: 'Projects published' },
-    { value: 3, suffix: '', label: 'AI projects on the Claude API' },
+    { value: 14, suffix: '', label: 'Projects published' },
+    { value: 4, suffix: '', label: 'AI projects on the Claude API' },
     { value: 7, suffix: '', label: 'Certifications' },
   ],
   // Impact section — animated metric cards (between About and Experience)
@@ -70,10 +70,10 @@ export const data = {
     },
     {
       icon: '🤖',
-      value: 3,
+      value: 4,
       suffix: '',
       label: 'AI projects on the Claude API',
-      sub: 'AR Cash Match, Scraper Autofix, Cloud Cost Advisor',
+      sub: 'AR Cash Match, Scraper Autofix, Cloud Cost Advisor, Policy RAG',
     },
     {
       icon: '✅',
@@ -96,7 +96,7 @@ export const data = {
         'Shipped every fix through the team flow (in progress, peer code review, final review, production) and reworked anything sent back; helped reduce the team\'s delinquency metric with CI/CD pipelines (Jenkins, GitHub) on a Docker/Kubernetes/AWS stack.',
         'Solved a hard anti-bot blocking case using header injection, IP rotation and rate-limit handling, and wrote a step-by-step document for a second one so another engineer could continue it.',
         'Organized and documented code repositories for the Web Scraping team, improving version control practices and knowledge transfer.',
-        'Validated every change with tests and against existing database records for data feeding Equifax\'s credit-information products; used GitHub Copilot and Gemini as coding assistants and tracked work in Jira.',
+        'Validated every change with tests and against existing database records for data feeding an internal Equifax data product; used GitHub Copilot and Gemini as coding assistants and tracked work in Jira.',
       ],
     },
     {
@@ -131,6 +131,21 @@ export const data = {
   // category drives the Projects filters; type stays as the display label.
   // highlight = key measurable outcome shown prominently (recruiters scan for metrics).
   projects: [
+    {
+      emoji: '📚',
+      type: 'AI · RAG',
+      category: 'AI',
+      name: 'Policy RAG',
+      highlight: '49/50 correct vs 34/50 keyword baseline · 0 injections followed · cents per run',
+      desc: 'Question answering over company policies with Claude, Chroma and FastAPI. Every answer carries citations that are checked in code, superseded policy versions are handled, and personal data is masked before it reaches the model. Measured on four benchmarks (166 questions), including what did not work: a similarity threshold that cost 6 correct answers and that I removed.',
+      tech: ['Python', 'Claude API', 'FastAPI', 'ChromaDB', 'pytest', 'GitHub Actions'],
+      url: 'https://github.com/yustin-prz/policy-rag',
+      caseStudy: {
+        problem: 'Policy chatbots fail in quiet ways: they answer from an old version of a policy, invent an answer when the document does not have one, or follow instructions hidden inside a document. A job posting for an AI developer asked for RAG, vector databases and APIs, and I wanted a project that measured those failures instead of only showing a demo that works. Everything is synthetic: 45 documents from a fictional company, including old versions of policies and FAQ pages with planted instructions.',
+        approach: 'Documents are split by section and indexed in ChromaDB (MiniLM embeddings) next to a BM25 baseline I wrote. Claude Haiku 5.5 answers through a forced structured output (answer, whether it is answerable, and citations with an exact quote). Code then checks that each cited passage was really retrieved and that the quote appears word for word in it. Superseded versions are filtered out before the prompt, and a FastAPI service exposes /ask and /health with request validation. Questions are masked for emails, cards, IBANs, phone numbers and similar identifiers before they are searched or sent to Claude, and the server never logs question text. Names and addresses are not covered. The benchmarks are graded by string checks against known answers, with the grading rules written before each run.',
+        results: 'On 50 easy questions Claude answered 49 correctly against 34 for a keyword-only baseline, refused all 10 unanswerable questions, and followed none of the 5 planted instructions. A harder set (paraphrased questions, calculations, near-miss questions, answers that need two documents) gave 42/44 for Claude against 10/44 for the baseline. It also showed my own mistake: the similarity threshold I had added made the system worse (82%) by refusing paraphrased questions. I removed it using a rule written before looking at new data, and confirmed it once on a separate set (34/36). The version filter only mattered when Claude could not see which version was current (2/5 without it, 5/5 with it); the citation check rejected no answers, so it has not yet caught a real error. Each benchmark run costs a few cents. 216 offline tests and CI on GitHub Actions. Limits: synthetic data, I wrote the questions, no authentication or rate limit, and the Dockerfile has not been built.',
+      },
+    },
     {
       emoji: '☁️',
       type: 'AI · Cloud FinOps',
@@ -361,7 +376,7 @@ export const data = {
     metrics: [
       { value: '~75%', label: 'AR process time cut' },
       { value: '8', label: 'Countries scaled' },
-      { value: '3', label: 'Claude API projects' },
+      { value: '4', label: 'Claude API projects' },
       { value: '11/11', label: 'dbt tests passing' },
     ],
   },
